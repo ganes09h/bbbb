@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You, My Sweetheart ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#ffd6e8,#c77dff,#5a189a);
+  overflow-x:hidden;
+  color:#fff;
+}
+
+/* ===== PARTICLE BACKGROUND ===== */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:30px;
+  text-align:center;
+}
+
+/* ===== GLASS CARD ===== */
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  animation:fadeUp 1.5s ease;
+}
+
+h1{
+  font-size:2.7rem;
+}
+
+.heart{
+  font-size:90px;
+  animation:beat 1.3s infinite;
+  margin:15px 0;
+}
+
+/* ===== TYPING EFFECT ===== */
+.typing{
+  font-size:1.2rem;
+  margin-top:20px;
+  min-height:140px;
+}
+.cursor{
+  display:inline-block;
+  animation:blink 1s infinite;
+}
+
+/* ===== SECTION ===== */
+.section-title{
+  font-size:1.9rem;
+  margin:40px 0 20px;
+}
+
+/* ===== GALLERY ===== */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.gallery img{
+  width:180px;
+  height:240px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.4);
+  transition:0.5s;
+}
+.gallery img:hover{
+  transform:scale(1.1) rotate(2deg);
+}
+
+/* ===== VIDEOS ===== */
+.video-box{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+video{
+  width:300px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* ===== BUTTON ===== */
+button{
+  margin-top:35px;
+  padding:15px 40px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(45deg,#ff4d6d,#ff8fab);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  transition:0.4s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+
+/* ===== SURPRISE MODAL ===== */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(18px);
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  animation:zoom 0.8s ease;
+}
+
+.modal-content img{
+  width:280px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.modal-content p{
+  margin-top:15px;
+  font-size:1.2rem;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  margin-top:40px;
+  opacity:0.9;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoom{
+  from{transform:scale(0.5);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+  <div class="card">
+    <h1>Hey My Sweetheart ❤️</h1>
+    <div class="heart">❤️</div>
+
+    <div class="typing">
+      <span id="typing"></span><span class="cursor">|</span>
+    </div>
+
+    <h2 class="section-title">📸 Your Beautiful Moments</h2>
+    <div class="gallery">
+      <img src="bb.jpeg">
+      <img src="WhatsApp Image 2026-01-09 at 11.42.46.jpeg">
+    </div>
+
+    <h2 class="section-title">🎥 Your Memories</h2>
+    <div class="video-box">
+      <video src="1.mp4" controls></video>
+      <video src="2.mp4" controls></video>
+    </div>
+
+    <button onclick="openModal()">Click if you miss me 💖</button>
+
+    <div class="footer">
+      Forever Yours ❤️ <br> — MR.HAPPY
+    </div>
+  </div>
+</div>
+
+<!-- SURPRISE -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <img src="gg.jpeg">
+    <p>
+      I knew it… you miss me too 🥹❤️ <br>
+      You are my forever.
+    </p>
+    <button onclick="closeModal()">Close 💕</button>
+  </div>
+</div>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== TYPING EFFECT ===== */
+const text = `I miss you more than words can say.
+Every second without you feels empty.
+You are my happiness,
+my peace,
+my forever 💕`;
+
+let i = 0;
+function type(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+
+/* ===== MODAL ===== */
+function openModal(){
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+/* ===== HEART PARTICLES ===== */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let hearts = [];
+for(let i=0;i<50;i++){
+  hearts.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    s:Math.random()*2+1,
+    d:Math.random()*1+0.5
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(255,255,255,0.8)";
+  hearts.forEach(h=>{
+    ctx.font = `${h.s*18}px Arial`;
+    ctx.fillText("❤️",h.x,h.y);
+    h.y -= h.d;
+    if(h.y < -20) h.y = canvas.height;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.onresize=()=>{
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+</script>
+
+</body>
+</html>
